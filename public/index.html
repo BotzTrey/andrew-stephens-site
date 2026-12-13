@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  /* layout: full-bleed sunrise hero (text left, form right), gold ticker, icon cards, glowing verse band */
+  /* layout: full-bleed sunrise hero (text left, form right), gold ticker, icon cards, a 12-month growth plan, a one-on-one coaching application, glowing verse band */
   :root{
     --paper:#fffaf3; --panel:#ffffff; --ink:#241c15; --ink2:#b5471f; --muted:#6b5f54;
     --gold:#f7b526; --gold-ink:#7a4f00; --coral:#ee6a3c; --sky:#fff0d6; --line:#eadfce;
@@ -78,8 +78,8 @@
   button svg{width:18px;height:18px;transition:transform .2s}
   button:hover svg{transform:translateX(4px)}
   .fine{font-size:.85rem;color:var(--muted);text-align:center}
-  #formMsg{font-size:.93rem;font-weight:600;color:var(--gold-ink)}
-  #formMsg:empty{display:none}
+  .msg{font-size:.93rem;font-weight:600;color:var(--gold-ink)}
+  .msg:empty{display:none}
 </style>
 <div class="sky" id="top">
 
@@ -108,7 +108,7 @@
         <div class="card" id="signup">
           <h2>Sign up to learn</h2>
           <p class="sub">Tell Andrew a little about you and he'll be in touch.</p>
-          <form id="signupForm" action="https://formsubmit.co/andrewstephbusiness@gmail.com" method="POST">
+          <form id="signupForm" class="fs" action="https://formsubmit.co/andrewstephbusiness@gmail.com" method="POST">
             <input type="hidden" name="_subject" value="New sign-up from andrewstephenslive.com">
             <input type="hidden" name="_template" value="table">
             <input class="hp" type="text" name="_honey" id="honey" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -129,7 +129,7 @@
               </select>
             </label>
             <button type="submit">Sign me up <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-            <p id="formMsg" role="status" aria-live="polite"></p>
+            <p id="formMsg" class="msg" role="status" aria-live="polite"></p>
             <p class="fine">Your details go to Andrew only. No spam.</p>
           </form>
         </div>
@@ -307,6 +307,91 @@
 </section>
 
 <style>
+  .plan{padding:84px 20px 20px}
+  .plan .intro{color:var(--muted);max-width:36em;margin-top:12px;font-size:1.08rem}
+  .months{list-style:none;padding:0;margin-top:36px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+  @media(max-width:900px){.months{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:560px){.months{grid-template-columns:minmax(0,1fr)}}
+  .months li{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px;border-top:4px solid var(--gold)}
+  .months li:last-child{border-top-color:var(--coral)}
+  .months .when{font:700 .78rem var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--coral)}
+  .months h3{font-size:1.2rem;font-weight:800;margin:6px 0 8px}
+  .months p{color:var(--muted);font-size:.97rem}
+  .disc{font-size:.85rem;color:var(--muted);margin-top:18px;max-width:46em}
+</style>
+<section class="plan wrap" id="plan">
+  <h2 class="h">Want to make <b>six figures</b> in your first 12 months?</h2>
+  <p class="intro">Here's how Andrew would do it if he were starting over today.</p>
+  <ol class="months">
+    <li><span class="when">Months 1&ndash;3</span><h3>Find your message</h3><p>Post every day. Learn what you're called to say and who it's for, and keep what works.</p></li>
+    <li><span class="when">Months 4&ndash;6</span><h3>Build your community</h3><p>Turn viewers into followers who show up. Reply, go live and team up with other creators.</p></li>
+    <li><span class="when">Months 7&ndash;9</span><h3>Start earning</h3><p>Land brand deals that fit your values and launch your first simple offer.</p></li>
+    <li><span class="when">Months 10&ndash;12</span><h3>Grow your income</h3><p>Add more ways to earn and build something your audience pays for again and again.</p></li>
+  </ol>
+  <p class="disc">This is Andrew's approach, not a promise of income. Results depend on your effort, your content and your audience.</p>
+</section>
+
+<style>
+  .coach{padding:56px 20px 20px}
+  .coach .box{display:grid;grid-template-columns:1fr minmax(0,440px);gap:44px;align-items:start;background:var(--sky);border-radius:28px;padding:44px}
+  @media(max-width:860px){.coach .box{grid-template-columns:minmax(0,1fr);gap:28px;padding:32px 22px}}
+  .coach .tag{display:inline-block;font:700 .78rem var(--body);letter-spacing:.12em;text-transform:uppercase;background:var(--ink);color:#fff;padding:6px 12px;border-radius:999px;margin-bottom:16px}
+  .coach p.lead{color:var(--muted);margin-top:12px;max-width:32em}
+  .coach ul{list-style:none;padding:0;margin-top:22px;display:grid;gap:10px}
+  .coach ul li{display:flex;gap:12px;align-items:center;font-weight:600}
+  .coach ul svg{flex:none;width:24px;height:24px;padding:4px;border-radius:50%;background:var(--coral);color:#fff}
+  .coach textarea{font:inherit;color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;width:100%;min-height:96px;resize:vertical}
+  .coach textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 4px rgba(247,181,38,.25)}
+  .coach .card{box-shadow:0 20px 40px -28px rgba(140,80,10,.45)}
+</style>
+<section class="coach wrap" id="coaching">
+  <div class="box">
+    <div>
+      <span class="tag">Limited spots</span>
+      <h2 class="h">Work with Andrew <b>one-on-one</b></h2>
+      <p class="lead">Want Andrew in your corner? His one-on-one coaching is a paid program where he works with you personally on your page, your content and your plan.</p>
+      <ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>1-on-1 calls with Andrew</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>A growth plan built for your page</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Honest feedback on your posts</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Faith first, every step of the way</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h2>Apply for coaching</h2>
+      <p class="sub">Tell Andrew about you. He'll reach out with pricing and next steps.</p>
+      <form class="fs" action="https://formsubmit.co/andrewstephbusiness@gmail.com" method="POST">
+        <input type="hidden" name="_subject" value="New coaching application from andrewstephenslive.com">
+        <input type="hidden" name="_template" value="table">
+        <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label for="cname">Full name
+          <input id="cname" name="Name" type="text" autocomplete="name" required>
+        </label>
+        <label for="cemail">Email
+          <input id="cemail" name="email" type="email" autocomplete="email" required>
+        </label>
+        <label for="chandle">Instagram or TikTok handle
+          <input id="chandle" name="Handle" type="text" placeholder="@yourname" autocomplete="off" required>
+        </label>
+        <label for="cfollow">Followers right now
+          <select id="cfollow" name="Followers">
+            <option>Under 1,000</option>
+            <option>1,000 to 10,000</option>
+            <option>10,000 to 100,000</option>
+            <option>Over 100,000</option>
+          </select>
+        </label>
+        <label for="cgoal">What do you want help with?
+          <textarea id="cgoal" name="Goals" required></textarea>
+        </label>
+        <button type="submit">Apply now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <p class="msg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<style>
   .about{padding:64px 0 48px}
   .about .wrap{display:grid;grid-template-columns:190px 1fr;gap:40px;align-items:center}
   @media(max-width:640px){.about .wrap{grid-template-columns:minmax(0,1fr);gap:24px}}
@@ -391,6 +476,10 @@
     <p>Andrew posts on Instagram and TikTok, so that's where his experience comes from.</p>
   </details>
   <details>
+    <summary>How does one-on-one coaching work?</summary>
+    <p>It&rsquo;s a paid program with limited spots. Apply above and Andrew will reach out with pricing and next steps.</p>
+  </details>
+  <details>
     <summary>What happens after I sign up?</summary>
     <p>Your details go straight to Andrew, and he'll reach out by email with what comes next.</p>
   </details>
@@ -413,16 +502,18 @@
 </footer>
 
 <script>
-  // The form sends to Andrew through FormSubmit, but only from the live site (or a Cloudflare preview).
-  // Anywhere else, such as a design preview, it is stopped so no test entries reach him.
+  // The forms send to Andrew through FormSubmit, but only from the live site (or a Cloudflare preview).
+  // Anywhere else, such as a design preview, they are stopped so no test entries reach him.
   (function(){
-    var f=document.getElementById('signupForm'), m=document.getElementById('formMsg'), h=location.hostname;
+    var h=location.hostname;
     var live=/(^|\.)andrewstephenslive\.com$/.test(h)||/\.pages\.dev$/.test(h)||/\.workers\.dev$/.test(h);
-    f.addEventListener('submit',function(e){
-      if(!live){
-        e.preventDefault();
-        m.textContent='Preview only. Nothing was sent: the form sends to Andrew once the site is live.';
-      }
+    document.querySelectorAll('form.fs').forEach(function(f){
+      f.addEventListener('submit',function(e){
+        if(!live){
+          e.preventDefault();
+          f.querySelector('.msg').textContent='Preview only. Nothing was sent: the form sends to Andrew once the site is live.';
+        }
+      });
     });
   })();
 </script>
