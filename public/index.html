@@ -43,6 +43,21 @@
 </style>
 </head>
 <body>
+<style>
+  .sent{position:fixed;left:50%;top:18px;transform:translateX(-50%);z-index:50;width:min(92vw,460px);background:var(--ink);color:#fff;border-radius:18px;padding:16px 18px;display:flex;gap:12px;align-items:flex-start;box-shadow:0 20px 40px -18px rgba(36,28,21,.6);animation:rise .5s cubic-bezier(.2,.7,.2,1) both}
+  .sent[hidden]{display:none}
+  .sent svg{flex:none;width:26px;height:26px;padding:5px;border-radius:50%;background:var(--gold);color:var(--ink)}
+  .sent b{display:block}
+  .sent span{color:#d9cfc4;font-size:.95rem}
+  .sent button{margin-left:auto;background:none;box-shadow:none;color:#fff;padding:0 4px;font-size:1.4rem;line-height:1}
+  .sent button:hover{transform:none;box-shadow:none}
+</style>
+<div class="sent" id="sent" role="status" hidden>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+  <div><b>Thanks! You're all set.</b><span>Andrew got your info and will be in touch soon.</span></div>
+  <button type="button" id="sentClose" aria-label="Close message">&times;</button>
+</div>
+
 
 <style>
   .sky{position:relative;overflow:hidden;color:var(--ink);
@@ -272,6 +287,7 @@
       <form class="fs" action="https://formsubmit.co/andrewstephbusiness@gmail.com" method="POST">
         <input type="hidden" name="_subject" value="New application from andrewstephenslive.com">
         <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_next" value="https://andrewstephenslive.com/?sent=1">
         <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
         <label for="aplan">I'm interested in
           <select id="aplan" name="Program">
@@ -341,6 +357,7 @@
       <form class="fs" action="https://formsubmit.co/andrewstephbusiness@gmail.com" method="POST">
         <input type="hidden" name="_subject" value="New TikTok LIVE sign-up from andrewstephenslive.com">
         <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_next" value="https://andrewstephenslive.com/?sent=1">
         <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
         <label for="lname">First name
           <input id="lname" name="First name" type="text" autocomplete="given-name" required>
@@ -601,6 +618,7 @@
     <form class="fs" action="https://formsubmit.co/andrewstephbusiness@gmail.com" method="POST">
       <input type="hidden" name="_subject" value="New free tips sign-up from andrewstephenslive.com">
         <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_next" value="https://andrewstephenslive.com/?sent=1">
         <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
       <label for="fname">First name
         <input id="fname" name="First name" type="text" autocomplete="given-name" required>
@@ -628,6 +646,14 @@
 </footer>
 
 <script>
+  // After FormSubmit sends someone back here with ?sent=1, show a thank-you message and tidy the address.
+  (function(){
+    if(!/[?&]sent=1/.test(location.search))return;
+    var t=document.getElementById('sent');t.hidden=false;
+    document.getElementById('sentClose').addEventListener('click',function(){t.hidden=true;});
+    setTimeout(function(){t.hidden=true;},8000);
+    try{history.replaceState(null,'',location.pathname+location.hash);}catch(e){}
+  })();
   // Pricing buttons pick the matching option in the application form and jump to it.
   (function(){
     var sel=document.getElementById('aplan');
