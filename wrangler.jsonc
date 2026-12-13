@@ -5,5 +5,11 @@
   "assets": {
     "directory": "./public",
     "not_found_handling": "404-page"
-  }
+  },
+  // Attach the site to Andrew's domain. The domain must be in the same Cloudflare account.
+  "routes": [
+    { "pattern": "andrewstephenslive.com", "custom_domain": true },
+    { "pattern": "www.andrewstephenslive.com", "custom_domain": true }
+  ],
+  "workers_dev": true
 }
